@@ -61,7 +61,7 @@ function MindSpaceApp() {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [authBusy, setAuthBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-
+console.log("here")
   const [workspace, setWorkspace] = useState<WorkspaceState>(() => loadLocalWorkspace());
   const [currentView, setCurrentView] = useState<AppView>('welcome');
   const [activeTool, setActiveTool] = useState<ExerciseToolId>('task_breakdown');
