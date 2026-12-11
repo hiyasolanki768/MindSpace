@@ -1,0 +1,6 @@
+{
+  "name": "Harborwell",
+  "description": "MindSpace is a guided, non-diagnostic mental wellness and self-help workspace. Complete an adaptable assessment across focus, anxiety, mood, sleep, and habits, build a realistic daily plan with interactive CBT and grounding tools, track check-ins privately, and reflect with an optional AI companion and Indian support lines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

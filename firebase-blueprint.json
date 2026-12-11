@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user wellness profile and privacy consent settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Preferred first name or nickname."
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["teen", "adult", "prefer_not_to_say"],
+          "description": "Age group used only for safeguarding guidance and tone."
+        },
+        "privacyConsentAccepted": {
+          "type": "boolean",
+          "description": "Whether the user acknowledged the privacy and non-diagnostic notice."
+        },
+        "shareContextWithAI": {
+          "type": "boolean",
+          "description": "Opt-in toggle allowing the AI companion to reference support areas and goals."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Preferred visual theme."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "ageGroup", "privacyConsentAccepted", "shareContextWithAI", "theme", "createdAt", "updatedAt"]
+    },
+    "AssessmentRecord": {
+      "title": "AssessmentRecord",
+      "description": "User's self-reported well-being assessment responses, interpreted focus areas, and personal goals.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "answers": {
+          "type": "string",
+          "maxLength": 24000,
+          "description": "Serialized map string of assessment question responses (kept compact under 24KB)."
+        },
+        "activeAreas": {
+          "type": "array",
+          "description": "Bounded list of up to 10 active support area IDs confirmed or edited by the user."
+        },
+        "removedAreas": {
+          "type": "array",
+          "description": "Bounded list of up to 10 support area IDs dismissed by the user."
+        },
+        "selectedGoals": {
+          "type": "array",
+          "description": "Bounded list of up to 10 personal goal IDs."
+        },
+        "personalNote": {
+          "type": "string",
+          "maxLength": 1200,
+          "description": "Optional user note about what they are experiencing."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "answers", "activeAreas", "removedAreas", "selectedGoals", "personalNote", "createdAt", "updatedAt"]
+    },
+    "ActionPlanItem": {
+      "title": "ActionPlanItem",
+      "description": "Personalized self-help action item with rationale, completion count, and usefulness feedback.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "strategyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "areaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "durationLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "completedToday": {
+          "type": "boolean"
+        },
+        "lastCompletedDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "timesCompleted": {
+          "type": "integer"
+        },
+        "usefulness": {
+          "type": "string",
+          "enum": ["unrated", "helped_a_lot", "somewhat_helpful", "not_right_for_me"]
+        },
+        "reflectionNote": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "strategyId", "title", "areaId", "durationLabel", "active", "completedToday", "lastCompletedDate", "timesCompleted", "usefulness", "reflectionNote", "createdAt", "updatedAt"]
+    },
+    "MoodCheckIn": {
+      "title": "MoodCheckIn",
+      "description": "Daily self-reported mood, stress, energy, and sleep check-in.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[0-9\\-]+$"
+        },
+        "moodRating": {
+          "type": "integer"
+        },
+        "stressLevel": {
+          "type": "integer"
+        },
+        "energyLevel": {
+          "type": "integer"
+        },
+        "sleepQuality": {
+          "type": "integer"
+        },
+        "moodLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "dateKey", "moodRating", "stressLevel", "energyLevel", "sleepQuality", "moodLabel", "note", "createdAt"]
+    },
+    "WeeklyReflection": {
+      "title": "WeeklyReflection",
+      "description": "Weekly self-reflection on what strategies helped and how to adjust the plan.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "weekLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "whatHelped": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "challengesNoticed": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "planAdjustment": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "overallShift": {
+          "type": "string",
+          "enum": ["improving", "steady", "fluctuating", "harder_week"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "weekLabel", "whatHelped", "challengesNoticed", "planAdjustment", "overallShift", "createdAt"]
+    },
+    "PersonalGoal": {
+      "title": "PersonalGoal",
+      "description": "User-defined personal growth or wellness goal.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "areaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "stepNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "practicing", "achieved", "paused"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "areaId", "stepNote", "status", "createdAt", "updatedAt"]
+    },
+    "WellnessReminder": {
+      "title": "WellnessReminder",
+      "description": "Gentle customizable reminder for daily check-in or exercise.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "timeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["daily", "weekdays", "weekends", "weekly"]
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "timeLabel", "cadence", "enabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated wellness profile and privacy consent record."
+    },
+    "/users/{userId}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/AssessmentRecord" },
+      "description": "Owner-isolated personal well-being assessment snapshots."
+    },
+    "/users/{userId}/actionItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ActionPlanItem" },
+      "description": "Owner-isolated personalized daily action plan items and usefulness feedback."
+    },
+    "/users/{userId}/checkIns/{checkInId}": {
+      "schema": { "$ref": "#/entities/MoodCheckIn" },
+      "description": "Owner-isolated daily mood, energy, stress, and sleep check-ins."
+    },
+    "/users/{userId}/reflections/{reflectionId}": {
+      "schema": { "$ref": "#/entities/WeeklyReflection" },
+      "description": "Owner-isolated weekly reflections."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/PersonalGoal" },
+      "description": "Owner-isolated personal growth goals."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/WellnessReminder" },
+      "description": "Owner-isolated gentle routine reminders."
+    }
+  }
+}
